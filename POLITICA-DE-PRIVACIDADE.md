@@ -30,7 +30,7 @@ O Bat Sinal usa a função de lanterna da câmera traseira do dispositivo. Essa 
 
 ### Câmera e fotos
 
-A aba **Câmera** usa a câmera traseira para tirar fotos quando a pessoa toca no botão de captura. Cada foto é salva apenas em uma pasta privada do próprio app no dispositivo; por isso o app não pede permissão para acessar arquivos, fotos ou a galeria do sistema. As fotos aparecem somente na galeria interna do app, não são enviadas a servidores e não são compartilhadas com o responsável pelo projeto ou com terceiros. O app não grava vídeo nem áudio.
+A aba **Câmera** usa a câmera traseira para tirar fotos quando a pessoa toca no botão de captura. Cada foto é salva apenas em uma pasta privada do próprio app no dispositivo; por isso o app não pede permissão para acessar arquivos, fotos ou a galeria do sistema. As fotos aparecem somente na galeria interna do app e não são enviadas a servidores nem ao responsável pelo projeto. Uma foto só sai do app quando a pessoa toca em **Compartilhar** na galeria interna e escolhe outro aplicativo no menu de compartilhamento do sistema; a partir daí, o tratamento da foto segue as políticas do aplicativo escolhido. O app não grava vídeo nem áudio.
 
 A pessoa pode apagar qualquer foto pela galeria interna. Ao desinstalar o app ou limpar os dados dele nas configurações do Android, todas as fotos salvas por ele também são removidas.
 
@@ -56,7 +56,7 @@ Esta descrição reflete a inspeção do código-fonte e das dependências diret
 
 O app não cria contas e não armazena as senhas geradas em um servidor do responsável. A senha permanece na memória da tela durante o uso e, se copiada, na área de transferência do sistema até que seja substituída ou removida conforme os controles do dispositivo. O responsável pelo app não tem como apagar remotamente o conteúdo da área de transferência.
 
-Como não há conta de usuário nem dados de conta armazenados pelo app, não há um processo de exclusão de conta a oferecer nesta versão. As fotos tiradas na aba Câmera ficam apenas no dispositivo e podem ser apagadas pela galeria interna, pela limpeza dos dados do app ou pela desinstalação. Dados técnicos tratados por GitHub ou LinkedIn são administrados pelos respectivos provedores, sujeitos às políticas e ferramentas deles.
+Como não há conta de usuário nem dados de conta armazenados pelo app, não há um processo de exclusão de conta a oferecer nesta versão. As fotos tiradas na aba Câmera ficam apenas no dispositivo, exceto as cópias que a própria pessoa compartilhar com outros aplicativos, e podem ser apagadas pela galeria interna, pela limpeza dos dados do app ou pela desinstalação. Dados técnicos tratados por GitHub ou LinkedIn são administrados pelos respectivos provedores, sujeitos às políticas e ferramentas deles.
 
 ## Segurança
 
