@@ -25,7 +25,7 @@ const sections = [
 	},
 	{
 		title: "Câmera e fotos",
-		text: "A aba Câmera tira fotos quando você toca no botão de captura. As fotos são salvas apenas em uma pasta privada do app no dispositivo, por isso o app não pede acesso aos seus arquivos ou à galeria do sistema. Elas aparecem só na galeria interna do app e não são enviadas a servidores nem compartilhadas. O app não grava vídeo nem áudio. Você pode apagar as fotos pela galeria interna; desinstalar o app ou limpar os dados dele também as remove.",
+		text: "A aba Câmera tira fotos quando você toca no botão de captura. As fotos são salvas apenas em uma pasta privada do app no dispositivo, por isso o app não pede acesso aos seus arquivos ou à galeria do sistema. Elas aparecem só na galeria interna do app e não são enviadas a servidores nem compartilhadas. O app não grava vídeo nem áudio. O filtro e a moldura “Bat Tools” são aplicados no próprio dispositivo; só a versão editada é salva e a foto original temporária é apagada. Você pode apagar as fotos pela galeria interna; desinstalar o app ou limpar os dados dele também as remove.",
 	},
 	{
 		title: "Imagem de perfil",

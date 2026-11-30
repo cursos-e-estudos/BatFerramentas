@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useIsFocused } from "@react-navigation/native";
 import { type CameraType, CameraView, useCameraPermissions } from "expo-camera";
 import type { File } from "expo-file-system";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
 	ActivityIndicator,
 	Alert,
@@ -13,8 +13,8 @@ import {
 	Text,
 	View,
 } from "react-native";
-import { CameraGallery, Colors } from "../components";
-import { deletePhoto, listPhotos, savePhoto } from "../storage/photoStorage";
+import { CameraGallery, Colors, PhotoEditor } from "../components";
+import { deletePhoto, discardTemporaryPhoto, listPhotos, savePhoto } from "../storage/photoStorage";
 
 export default function Screen5() {
 	const isFocused = useIsFocused();
@@ -25,6 +25,8 @@ export default function Screen5() {
 	const [isCapturing, setIsCapturing] = useState(false);
 	const [photos, setPhotos] = useState<File[]>(() => listPhotos());
 	const [galleryOpen, setGalleryOpen] = useState(false);
+	const [pendingPhotoUri, setPendingPhotoUri] = useState<string | null>(null);
+	const pendingPhotoRef = useRef<string | null>(null);
 
 	useEffect(() => {
 		if (!isFocused) setCameraReady(false);
@@ -35,13 +37,36 @@ export default function Screen5() {
 
 		setIsCapturing(true);
 		try {
-			const picture = await cameraRef.current.takePictureAsync({ quality: 0.8 });
-			const photo = savePhoto(picture.uri);
-			setPhotos((current) => [photo, ...current]);
+			const picture = await cameraRef.current.takePictureAsync({ quality: 0.9 });
+			pendingPhotoRef.current = picture.uri;
+			setPendingPhotoUri(picture.uri);
 		} catch {
-			Alert.alert("Erro", "Não foi possível tirar ou salvar a foto.");
+			Alert.alert("Erro", "Não foi possível tirar a foto.");
 		} finally {
 			setIsCapturing(false);
+		}
+	}
+
+	// Estável de propósito: o PhotoEditor recarrega a foto quando essa função muda.
+	const closeEditor = useCallback(() => {
+		const uri = pendingPhotoRef.current;
+		pendingPhotoRef.current = null;
+		setPendingPhotoUri(null);
+		if (!uri) return;
+		try {
+			discardTemporaryPhoto(uri);
+		} catch {
+			// A foto crua fica no cache do app, que o sistema pode limpar depois.
+		}
+	}, []);
+
+	function handleSaveEdited(jpegBytes: Uint8Array) {
+		try {
+			const photo = savePhoto(jpegBytes);
+			setPhotos((current) => [photo, ...current]);
+			closeEditor();
+		} catch {
+			Alert.alert("Erro", "Não foi possível salvar a foto.");
 		}
 	}
 
@@ -119,6 +144,8 @@ export default function Screen5() {
 					</View>
 				</Pressable>
 			</View>
+
+			<PhotoEditor photoUri={pendingPhotoUri} onSave={handleSaveEdited} onDiscard={closeEditor} />
 
 			<CameraGallery
 				visible={galleryOpen}

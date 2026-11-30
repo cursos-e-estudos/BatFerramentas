@@ -12,12 +12,19 @@ export function listPhotos(): File[] {
 		.sort((a, b) => b.name.localeCompare(a.name));
 }
 
-export function savePhoto(temporaryUri: string): File {
+export function savePhoto(jpegBytes: Uint8Array): File {
 	photosDirectory.create({ intermediates: true, idempotent: true });
 
-	const photo = new File(temporaryUri);
-	photo.moveSync(new File(photosDirectory, `foto_${Date.now()}.jpg`));
+	const photo = new File(photosDirectory, `foto_${Date.now()}.jpg`);
+	photo.create();
+	photo.writeSync(jpegBytes);
 	return photo;
+}
+
+/** Remove a foto crua que a câmera grava no cache antes de aplicar filtro e moldura. */
+export function discardTemporaryPhoto(uri: string) {
+	const photo = new File(uri);
+	if (photo.exists) photo.delete();
 }
 
 export function deletePhoto(photo: File) {

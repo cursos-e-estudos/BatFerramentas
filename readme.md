@@ -48,7 +48,8 @@
 ✅ Gera senhas aleatórias;</br>
 ✅ Permite copiar para área de transferência;
 ✅ Permite ligar a lanterna do celular para gerar um Bat Sinal;</br>
-✅ Câmera que tira fotos e as guarda numa galeria interna do app, sem pedir acesso aos arquivos do celular;
+✅ Câmera que tira fotos e as guarda numa galeria interna do app, sem pedir acesso aos arquivos do celular;</br>
+✅ 10 filtros inspirados no modo foto de Batman: Arkham Knight e moldura neon "Bat Tools" em cada foto;
 
 ## Tecnologias
 
