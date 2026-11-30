@@ -76,7 +76,7 @@ function DrawerComponent() {
 			}}
 		>
 			<Drawer.Screen name="Ferramentas" component={TopTabComponent} />
-			<Drawer.Screen name="Jogos Arkham" component={ArkhamGames} />
+			<Drawer.Screen name="Saga Arkham" component={ArkhamGames} />
 			<Drawer.Screen name="Sobre o dev" component={Home} />
 			<Drawer.Screen name="Sobre o app" component={AboutApp} />
 		</Drawer.Navigator>

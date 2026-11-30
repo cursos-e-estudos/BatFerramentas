@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+
 const arkhamGames = [
 	{ steamAppId: 35140, wikipediaTitle: "Batman:_Arkham_Asylum" },
 	{ steamAppId: 200260, wikipediaTitle: "Batman:_Arkham_City" },
@@ -42,8 +44,21 @@ type WikipediaSummary = {
 	content_urls?: { mobile?: { page?: string } };
 };
 
-async function getJson<T>(url: string): Promise<T> {
-	const response = await fetch(url);
+// A Wikimedia bloqueia (403) o User-Agent padrão do Android (okhttp).
+// Na web o navegador já envia o próprio User-Agent; enviá-lo exigiria preflight CORS.
+const wikipediaHeaders =
+	Platform.OS === "web"
+		? undefined
+		: {
+				"User-Agent":
+					"BatFerramentas/1.0 (https://github.com/cursos-e-estudos/BatFerramentas)",
+			};
+
+async function getJson<T>(
+	url: string,
+	headers?: Record<string, string>,
+): Promise<T> {
+	const response = await fetch(url, { headers });
 	if (!response.ok) throw new Error(`HTTP ${response.status}`);
 	return response.json() as Promise<T>;
 }
@@ -60,6 +75,7 @@ async function fetchSteamGame(appId: number) {
 function fetchWikipediaSummary(title: string) {
 	return getJson<WikipediaSummary>(
 		`https://pt.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`,
+		wikipediaHeaders,
 	);
 }
 

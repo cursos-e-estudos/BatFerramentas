@@ -52,7 +52,7 @@
 ✅ 10 filtros inspirados no modo foto de Batman: Arkham Knight e moldura neon "Bat Tools" em cada foto;
 ✅ Paleta de cores inspirada em Batman: Arkham Asylum e política de privacidade na seção "Sobre o app";</br>
 ✅ Perfil do desenvolvedor com links e acesso ao mapa de habilidades;</br>
-✅ Tela "Jogos Arkham" com dados de Asylum, City, Origins e Knight vindos das APIs públicas da Steam Store e da Wikipédia, sem chave de API;
+✅ Tela "Saga Arkham" com dados de Asylum, City, Origins e Knight vindos das APIs públicas da Steam Store e da Wikipédia, sem chave de API;
 
 ## Tecnologias
 

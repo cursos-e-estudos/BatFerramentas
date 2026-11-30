@@ -87,10 +87,9 @@ export default function ArkhamGames() {
 			}
 			ListHeaderComponent={
 				<View style={styles.header}>
-					<Text style={styles.eyebrow}>SAGA BATMAN ARKHAM</Text>
-					<Text style={styles.title}>Jogos Arkham</Text>
+					<Text style={styles.eyebrow}>JOGOS BATMAN ARKHAM</Text>
 					<Text style={styles.description}>
-						Dados da Steam Store e resumos da Wikipédia.
+						Dados da Steam Store e resumos da Wikipédia. (puxe para baixo para atualizar)
 					</Text>
 				</View>
 			}
@@ -141,7 +140,8 @@ function GameCard({ game }: { game: ArkhamGame }) {
 				<View style={styles.actions}>
 					<LinkButton
 						icon="steam"
-						label={game.price ? `Steam • ${game.price}` : "Steam"}
+						label="Steam"
+						detail={game.price}
 						url={game.steamUrl}
 					/>
 					<LinkButton
@@ -158,24 +158,29 @@ function GameCard({ game }: { game: ArkhamGame }) {
 function LinkButton({
 	icon,
 	label,
+	detail,
 	url,
 }: {
 	icon: "steam" | "wikipedia-w";
 	label: string;
+	detail?: string;
 	url: string;
 }) {
 	return (
 		<TouchableOpacity
 			accessibilityRole="link"
-			accessibilityLabel={`Abrir ${label}`}
+			accessibilityLabel={
+				detail ? `Abrir ${label}, ${detail}` : `Abrir ${label}`
+			}
 			activeOpacity={0.75}
 			style={styles.linkButton}
 			onPress={() => Linking.openURL(url)}
 		>
-			<FontAwesome name={icon} size={15} color={Colors.setima} />
-			<Text style={styles.linkText} numberOfLines={1}>
-				{label}
-			</Text>
+			<FontAwesome name={icon} size={17} color={Colors.setima} />
+			<View style={styles.linkLabels}>
+				<Text style={styles.linkText}>{label}</Text>
+				{detail && <Text style={styles.linkDetail}>{detail}</Text>}
+			</View>
 		</TouchableOpacity>
 	);
 }
@@ -303,21 +308,33 @@ const styles = StyleSheet.create({
 	},
 	linkButton: {
 		flex: 1,
-		minHeight: 44,
+		minHeight: 52,
 		flexDirection: "row",
 		alignItems: "center",
 		justifyContent: "center",
-		gap: 8,
+		gap: 10,
 		paddingHorizontal: 10,
+		paddingVertical: 8,
 		borderWidth: 1,
 		borderColor: Colors.quarta,
 		borderRadius: 8,
 		backgroundColor: Colors.terceira,
 	},
-	linkText: {
+	linkLabels: {
 		flexShrink: 1,
+		alignItems: "center",
+	},
+	linkText: {
 		color: Colors.oitava,
+		fontSize: 14,
+		fontWeight: "700",
+		textAlign: "center",
+	},
+	linkDetail: {
+		marginTop: 2,
+		color: Colors.setima,
 		fontSize: 13,
 		fontWeight: "700",
+		textAlign: "center",
 	},
 });
