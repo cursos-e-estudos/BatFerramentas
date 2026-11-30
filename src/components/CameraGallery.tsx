@@ -62,21 +62,22 @@ export default function CameraGallery({ visible, photos, onClose, onDelete }: Ca
 					<Text style={styles.title}>
 						{selectedPhoto ? "Foto" : `Galeria (${photos.length})`}
 					</Text>
-					{selectedPhoto ? (
-						<Pressable
-							onPress={() => confirmDelete(selectedPhoto)}
-							hitSlop={12}
-							accessibilityLabel="Apagar foto"
-						>
-							<Ionicons name="trash-outline" size={24} color={Colors.oitava} />
-						</Pressable>
-					) : (
-						<View style={styles.headerSpacer} />
-					)}
+					<View style={styles.headerSpacer} />
 				</View>
 
 				{selectedPhoto ? (
-					<Image source={{ uri: selectedPhoto.uri }} style={styles.fullImage} resizeMode="contain" />
+					<View style={styles.viewer}>
+						<Image source={{ uri: selectedPhoto.uri }} style={styles.fullImage} resizeMode="contain" />
+						<View style={styles.toolbar}>
+							<Pressable
+								style={({ pressed }) => [styles.toolbarButton, pressed && styles.toolbarButtonPressed]}
+								onPress={() => confirmDelete(selectedPhoto)}
+								accessibilityLabel="Apagar foto"
+							>
+								<Ionicons name="trash-outline" size={26} color="#fff" />
+							</Pressable>
+						</View>
+					</View>
 				) : (
 					<FlatList
 						data={photos}
@@ -119,11 +120,34 @@ const styles = StyleSheet.create({
 		fontWeight: "700",
 	},
 	headerSpacer: {
-		width: 24,
+		width: 26,
+	},
+	viewer: {
+		flex: 1,
+		backgroundColor: "#000",
 	},
 	fullImage: {
 		flex: 1,
-		backgroundColor: "#000",
+	},
+	toolbar: {
+		position: "absolute",
+		left: 0,
+		right: 0,
+		bottom: 0,
+		alignItems: "center",
+		paddingVertical: 20,
+		backgroundColor: "rgba(0, 0, 0, 0.35)",
+	},
+	toolbarButton: {
+		width: 56,
+		height: 56,
+		borderRadius: 28,
+		alignItems: "center",
+		justifyContent: "center",
+		backgroundColor: "rgba(255, 255, 255, 0.15)",
+	},
+	toolbarButtonPressed: {
+		backgroundColor: "rgba(255, 255, 255, 0.3)",
 	},
 	empty: {
 		color: Colors.oitava,

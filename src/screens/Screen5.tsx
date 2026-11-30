@@ -1,5 +1,6 @@
+import { Ionicons } from "@expo/vector-icons";
 import { useIsFocused } from "@react-navigation/native";
-import { CameraView, useCameraPermissions } from "expo-camera";
+import { type CameraType, CameraView, useCameraPermissions } from "expo-camera";
 import type { File } from "expo-file-system";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -20,6 +21,7 @@ export default function Screen5() {
 	const [permission, requestPermission] = useCameraPermissions();
 	const cameraRef = useRef<CameraView>(null);
 	const [cameraReady, setCameraReady] = useState(false);
+	const [facing, setFacing] = useState<CameraType>("back");
 	const [isCapturing, setIsCapturing] = useState(false);
 	const [photos, setPhotos] = useState<File[]>(() => listPhotos());
 	const [galleryOpen, setGalleryOpen] = useState(false);
@@ -83,13 +85,20 @@ export default function Screen5() {
 				<CameraView
 					ref={cameraRef}
 					style={styles.camera}
-					facing="back"
+					facing={facing}
 					onCameraReady={() => setCameraReady(true)}
 				/>
 			)}
 
 			<View style={styles.controls}>
-				<View style={styles.sideSlot} />
+				<Pressable
+					style={({ pressed }) => [styles.sideSlot, styles.flipButton, pressed && styles.flipButtonPressed]}
+					onPress={() => setFacing((current) => (current === "back" ? "front" : "back"))}
+					disabled={isCapturing}
+					accessibilityLabel="Virar câmera"
+				>
+					<Ionicons name="camera-reverse-outline" size={28} color="#fff" />
+				</Pressable>
 
 				<Pressable
 					style={({ pressed }) => [styles.shutter, pressed && styles.shutterPressed]}
@@ -144,6 +153,15 @@ const styles = StyleSheet.create({
 	sideSlot: {
 		width: 56,
 		height: 56,
+	},
+	flipButton: {
+		borderRadius: 28,
+		alignItems: "center",
+		justifyContent: "center",
+		backgroundColor: "rgba(255, 255, 255, 0.15)",
+	},
+	flipButtonPressed: {
+		backgroundColor: "rgba(255, 255, 255, 0.3)",
 	},
 	shutter: {
 		width: 76,

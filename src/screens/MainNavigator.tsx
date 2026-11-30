@@ -89,8 +89,9 @@ function TopTabComponent()
 		>
 			<TopTab.Screen name="Bat Sinal 🔦" component={Screen4} />
 			<TopTab.Screen name="Gerador de senhas" component={Screen3} />
-			<TopTab.Screen name="Cores 🟥🟩🟦" component={Screen2} />
 			<TopTab.Screen name="Câmera 📷" component={Screen5} />
+			<TopTab.Screen name="Paleta de Cores" component={Screen2} />
+			
 		</TopTab.Navigator>
 	);
 }
