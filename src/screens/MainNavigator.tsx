@@ -1,6 +1,7 @@
 //Imports de navegação
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
 import { createDrawerNavigator } from '@react-navigation/drawer';
+import { StyleSheet, Text } from "react-native";
 
 import Screen1 from "./Screen1";
 import Screen2 from "./Screen2";
@@ -20,6 +21,7 @@ import { Colors } from "../components";
 export default function MainNavigator() {
 	return (
 		<Drawer.Navigator
+			initialRouteName="Ferramentas"
 			screenOptions={{
 				headerStyle: {
 					backgroundColor: Colors.terceira,
@@ -45,9 +47,9 @@ export default function MainNavigator() {
 				},
 			}}
 		>
-			<Drawer.Screen name="Home" component={Home} />
+			<Drawer.Screen name="Ferramentas" component={TopTabComponent} />
+			<Drawer.Screen name="Sobre o dev" component={Home} />
 			<Drawer.Screen name="My Skills" component={MySkills} />
-			<Drawer.Screen name="Top Tabs" component={TopTabComponent} />
 			<Drawer.Screen name="Política de Privacidade" component={PrivacyPolicy} />
 		</Drawer.Navigator>
 	);
@@ -66,9 +68,17 @@ function TopTabComponent()
 				tabBarActiveTintColor: Colors.setima,
 				tabBarInactiveTintColor: Colors.oitava,
 
+				// Largura automática para cada aba caber o nome inteiro em uma linha
 				tabBarItemStyle: {
-					paddingTop: 18,
+					width: "auto",
+					height: 60,
+					paddingHorizontal: 16,
 				},
+				tabBarLabel: ({ color, children }) => (
+					<Text numberOfLines={1} style={[styles.tabLabel, { color }]}>
+						{children}
+					</Text>
+				),
 				tabBarScrollEnabled: true,
 				tabBarIndicatorStyle: {
 					backgroundColor: Colors.quinta,
@@ -76,9 +86,17 @@ function TopTabComponent()
 				},
 			}}
 		>
-			<TopTab.Screen name="Bat Sinal" component={Screen4} />
-			<TopTab.Screen name="Versão tutorial" component={Screen3} />
+			<TopTab.Screen name="Bat Sinal 🔦" component={Screen4} />
+			<TopTab.Screen name="Gerador de senhas" component={Screen3} />
 			<TopTab.Screen name="Cores 🟥🟩🟦" component={Screen2} />
 		</TopTab.Navigator>
 	);
 }
+
+const styles = StyleSheet.create({
+	tabLabel: {
+		fontSize: 14,
+		margin: 4,
+		textAlign: "center",
+	},
+});
