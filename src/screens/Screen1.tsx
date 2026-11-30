@@ -1,10 +1,20 @@
 import { MaterialCommunityIcons as Icon } from "@expo/vector-icons";
-import { Alert, StyleSheet, TouchableOpacity, View } from "react-native";
+import {
+	Alert,
+	ScrollView,
+	StyleSheet,
+	TouchableOpacity,
+	View,
+} from "react-native";
 import { CardLogo, CardTextInput, Colors } from "../components";
 
 export default function Screen1() {
 	return (
-		<View style={styles.container}>
+		<ScrollView
+			style={styles.screen}
+			contentContainerStyle={styles.container}
+			keyboardShouldPersistTaps="handled"
+		>
 			<CardLogo />
 			<View style={styles.cardInput}>
 				<CardTextInput placeholder="Senha para que?" />
@@ -12,14 +22,17 @@ export default function Screen1() {
 					<Icon name="bat" size={50} color={Colors.quinta} />
 				</TouchableOpacity>
 			</View>
-		</View>
+		</ScrollView>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: {
+	screen: {
 		flex: 1,
 		backgroundColor: Colors.segunda,
+	},
+	container: {
+		flexGrow: 1,
 		alignItems: "center",
 		justifyContent: "space-evenly",
 	},

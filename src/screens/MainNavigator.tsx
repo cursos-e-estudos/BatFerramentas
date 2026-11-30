@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StyleSheet, Text } from "react-native";
 import { Colors } from "../components";
 import AboutApp from "./AboutApp";
+import ArkhamGames from "./ArkhamGames";
 import Home from "./Home";
 import MySkills from "./MySkills";
 import PrivacyPolicy from "./PrivacyPolicy";
@@ -75,6 +76,7 @@ function DrawerComponent() {
 			}}
 		>
 			<Drawer.Screen name="Ferramentas" component={TopTabComponent} />
+			<Drawer.Screen name="Jogos Arkham" component={ArkhamGames} />
 			<Drawer.Screen name="Sobre o dev" component={Home} />
 			<Drawer.Screen name="Sobre o app" component={AboutApp} />
 		</Drawer.Navigator>

@@ -1,6 +1,6 @@
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { CardLogo, CardTextInput, Colors, MyButton } from "../components";
 
 export default function Screen3() {
@@ -21,7 +21,11 @@ export default function Screen3() {
 	}
 
 	return (
-		<View style={styles.container}>
+		<ScrollView
+			style={styles.screen}
+			contentContainerStyle={styles.container}
+			keyboardShouldPersistTaps="handled"
+		>
 			<CardLogo />
 			<View style={styles.cardInput}>
 				<CardTextInput
@@ -42,14 +46,17 @@ export default function Screen3() {
 				/>
 				{aviso ? <Text style={styles.cardAviso}>{aviso}</Text> : null}
 			</View>
-		</View>
+		</ScrollView>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: {
+	screen: {
 		flex: 1,
 		backgroundColor: Colors.segunda,
+	},
+	container: {
+		flexGrow: 1,
 		alignItems: "center",
 		justifyContent: "space-evenly",
 	},

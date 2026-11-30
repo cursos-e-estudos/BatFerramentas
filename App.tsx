@@ -1,10 +1,5 @@
 import { NavigationContainer } from "@react-navigation/native";
-import {
-	KeyboardAvoidingView,
-	Platform,
-	ScrollView,
-	StyleSheet,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import MainNavigator from "./src/screens/MainNavigator";
@@ -21,11 +16,9 @@ export default function App() {
 						behavior={Platform.OS === "ios" ? "padding" : "height"}
 						style={styles.container}
 					>
-						<ScrollView contentContainerStyle={styles.scroll}>
-							<NavigationContainer>
-								<MainNavigator />
-							</NavigationContainer>
-						</ScrollView>
+						<NavigationContainer>
+							<MainNavigator />
+						</NavigationContainer>
 					</KeyboardAvoidingView>
 				</SafeAreaView>
 			</SafeAreaProvider>
@@ -36,10 +29,6 @@ export default function App() {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-	},
-	scroll: {
-		flexGrow: 1,
-		justifyContent: "center",
 	},
 	input: {
 		borderWidth: 1,
