@@ -47,7 +47,8 @@
 ## 📱 Features
 ✅ Gera senhas aleatórias;</br>
 ✅ Permite copiar para área de transferência;
-✅ Permite ligar a lanterna do celular para gerar um Bat Sinal;
+✅ Permite ligar a lanterna do celular para gerar um Bat Sinal;</br>
+✅ Câmera que tira fotos e as guarda numa galeria interna do app, sem pedir acesso aos arquivos do celular;
 
 ## Tecnologias
 

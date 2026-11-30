@@ -1,0 +1,196 @@
+import { useIsFocused } from "@react-navigation/native";
+import { CameraView, useCameraPermissions } from "expo-camera";
+import type { File } from "expo-file-system";
+import { useEffect, useRef, useState } from "react";
+import {
+	ActivityIndicator,
+	Alert,
+	Image,
+	Linking,
+	Pressable,
+	StyleSheet,
+	Text,
+	View,
+} from "react-native";
+import { CameraGallery, Colors } from "../components";
+import { deletePhoto, listPhotos, savePhoto } from "../storage/photoStorage";
+
+export default function Screen5() {
+	const isFocused = useIsFocused();
+	const [permission, requestPermission] = useCameraPermissions();
+	const cameraRef = useRef<CameraView>(null);
+	const [cameraReady, setCameraReady] = useState(false);
+	const [isCapturing, setIsCapturing] = useState(false);
+	const [photos, setPhotos] = useState<File[]>(() => listPhotos());
+	const [galleryOpen, setGalleryOpen] = useState(false);
+
+	useEffect(() => {
+		if (!isFocused) setCameraReady(false);
+	}, [isFocused]);
+
+	async function takePicture() {
+		if (!cameraRef.current || !cameraReady || isCapturing) return;
+
+		setIsCapturing(true);
+		try {
+			const picture = await cameraRef.current.takePictureAsync({ quality: 0.8 });
+			const photo = savePhoto(picture.uri);
+			setPhotos((current) => [photo, ...current]);
+		} catch {
+			Alert.alert("Erro", "Não foi possível tirar ou salvar a foto.");
+		} finally {
+			setIsCapturing(false);
+		}
+	}
+
+	function handleDelete(photo: File) {
+		try {
+			deletePhoto(photo);
+		} catch {
+			Alert.alert("Erro", "Não foi possível apagar a foto.");
+		}
+		setPhotos(listPhotos());
+	}
+
+	if (!permission) {
+		return <View style={styles.container} />;
+	}
+
+	if (!permission.granted) {
+		return (
+			<View style={[styles.container, styles.permission]}>
+				<Text style={styles.permissionText}>
+					Precisamos da sua permissão para usar a câmera.
+				</Text>
+				<Pressable
+					style={styles.permissionButton}
+					onPress={permission.canAskAgain ? requestPermission : Linking.openSettings}
+				>
+					<Text style={styles.permissionButtonText}>
+						{permission.canAskAgain ? "Permitir câmera" : "Abrir configurações"}
+					</Text>
+				</Pressable>
+			</View>
+		);
+	}
+
+	const lastPhoto = photos[0];
+
+	return (
+		<View style={styles.container}>
+			{/* Só mantém a câmera ativa com a aba visível, liberando-a para o Bat Sinal */}
+			{isFocused && (
+				<CameraView
+					ref={cameraRef}
+					style={styles.camera}
+					facing="back"
+					onCameraReady={() => setCameraReady(true)}
+				/>
+			)}
+
+			<View style={styles.controls}>
+				<View style={styles.sideSlot} />
+
+				<Pressable
+					style={({ pressed }) => [styles.shutter, pressed && styles.shutterPressed]}
+					onPress={takePicture}
+					disabled={!cameraReady || isCapturing}
+					accessibilityLabel="Tirar foto"
+				>
+					{isCapturing && <ActivityIndicator color={Colors.primeira} />}
+				</Pressable>
+
+				<Pressable
+					style={styles.sideSlot}
+					onPress={() => setGalleryOpen(true)}
+					accessibilityLabel="Abrir galeria"
+				>
+					<View style={styles.thumbnail}>
+						{lastPhoto && <Image source={{ uri: lastPhoto.uri }} style={styles.thumbnailImage} />}
+					</View>
+				</Pressable>
+			</View>
+
+			<CameraGallery
+				visible={galleryOpen}
+				photos={photos}
+				onClose={() => setGalleryOpen(false)}
+				onDelete={handleDelete}
+			/>
+		</View>
+	);
+}
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+		backgroundColor: "#000",
+	},
+	camera: {
+		flex: 1,
+	},
+	controls: {
+		position: "absolute",
+		left: 0,
+		right: 0,
+		bottom: 0,
+		flexDirection: "row",
+		alignItems: "center",
+		justifyContent: "space-between",
+		paddingHorizontal: 32,
+		paddingVertical: 24,
+		backgroundColor: "rgba(0, 0, 0, 0.35)",
+	},
+	sideSlot: {
+		width: 56,
+		height: 56,
+	},
+	shutter: {
+		width: 76,
+		height: 76,
+		borderRadius: 38,
+		backgroundColor: "#fff",
+		borderWidth: 5,
+		borderColor: "rgba(255, 255, 255, 0.5)",
+		alignItems: "center",
+		justifyContent: "center",
+	},
+	shutterPressed: {
+		transform: [{ scale: 0.92 }],
+	},
+	thumbnail: {
+		width: 56,
+		height: 56,
+		borderRadius: 8,
+		borderWidth: 2,
+		borderColor: "#fff",
+		backgroundColor: Colors.primeira,
+		overflow: "hidden",
+	},
+	thumbnailImage: {
+		width: "100%",
+		height: "100%",
+	},
+	permission: {
+		alignItems: "center",
+		justifyContent: "center",
+		padding: 24,
+		backgroundColor: Colors.segunda,
+	},
+	permissionText: {
+		color: Colors.oitava,
+		fontSize: 16,
+		textAlign: "center",
+		marginBottom: 16,
+	},
+	permissionButton: {
+		backgroundColor: Colors.quinta,
+		paddingHorizontal: 20,
+		paddingVertical: 12,
+		borderRadius: 8,
+	},
+	permissionButtonText: {
+		color: Colors.primeira,
+		fontWeight: "700",
+	},
+});

@@ -17,6 +17,10 @@
       },
       "package": "com.pacienciaEstudio.BatTools",
       "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -25,6 +29,13 @@
     "plugins": [
       "expo-status-bar",
       "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permita que $(PRODUCT_NAME) acesse a câmera para usar o Bat Sinal e tirar fotos.",
+          "recordAudioAndroid": false
+        }
+      ],
       [
         "expo-build-properties",
         {

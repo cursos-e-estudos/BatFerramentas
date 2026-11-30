@@ -1,3 +1,4 @@
+export { default as CameraGallery } from "./CameraGallery";
 export { default as CardLogo } from "./CardLogo";
 export { default as CardTextInput } from "./CardTextInput";
 export { Colors } from "./Colors";

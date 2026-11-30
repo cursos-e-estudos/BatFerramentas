@@ -7,6 +7,7 @@ import Screen1 from "./Screen1";
 import Screen2 from "./Screen2";
 import Screen3 from "./Screen3";
 import Screen4 from "./Screen4";
+import Screen5 from "./Screen5";
 import Home from "./Home";
 import MySkills from "./MySkills";
 import PrivacyPolicy from "./PrivacyPolicy";
@@ -89,6 +90,7 @@ function TopTabComponent()
 			<TopTab.Screen name="Bat Sinal 🔦" component={Screen4} />
 			<TopTab.Screen name="Gerador de senhas" component={Screen3} />
 			<TopTab.Screen name="Cores 🟥🟩🟦" component={Screen2} />
+			<TopTab.Screen name="Câmera 📷" component={Screen5} />
 		</TopTab.Navigator>
 	);
 }

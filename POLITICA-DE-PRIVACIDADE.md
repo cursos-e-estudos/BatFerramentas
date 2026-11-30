@@ -1,6 +1,6 @@
 # Política de Privacidade — Bat Ferramentas
 
-**Última atualização: 22 de novembro de 2026**
+**Última atualização: 29 de novembro de 2026**
 
 Esta política descreve como o aplicativo **Bat Ferramentas** trata informações. O app é um projeto de estudos e portfólio. Ela se aplica à versão Android publicada pelo responsável pelo projeto e deve ser atualizada quando o código, as dependências ou as práticas de tratamento mudarem.
 
@@ -26,7 +26,13 @@ Se a pessoa tocar em **Copiar**, o app grava a sequência na área de transferê
 
 ### Lanterna (Bat Sinal)
 
-O Bat Sinal usa a função de lanterna da câmera traseira do dispositivo. O app não implementa captura, gravação, armazenamento ou envio de fotos, vídeos ou áudio. O Android ou a versão da biblioteca de câmera pode exigir permissão de câmera para controlar o flash. Se a permissão for negada, a função da lanterna poderá não funcionar. O app não usa esse recurso para enviar conteúdo da câmera ao responsável pelo projeto.
+O Bat Sinal usa a função de lanterna da câmera traseira do dispositivo. Essa função não captura, grava, armazena ou envia fotos, vídeos ou áudio. O Android ou a versão da biblioteca de câmera pode exigir permissão de câmera para controlar o flash. Se a permissão for negada, a função da lanterna poderá não funcionar. O app não usa esse recurso para enviar conteúdo da câmera ao responsável pelo projeto.
+
+### Câmera e fotos
+
+A aba **Câmera** usa a câmera traseira para tirar fotos quando a pessoa toca no botão de captura. Cada foto é salva apenas em uma pasta privada do próprio app no dispositivo; por isso o app não pede permissão para acessar arquivos, fotos ou a galeria do sistema. As fotos aparecem somente na galeria interna do app, não são enviadas a servidores e não são compartilhadas com o responsável pelo projeto ou com terceiros. O app não grava vídeo nem áudio.
+
+A pessoa pode apagar qualquer foto pela galeria interna. Ao desinstalar o app ou limpar os dados dele nas configurações do Android, todas as fotos salvas por ele também são removidas.
 
 ### Imagem de perfil
 
@@ -50,7 +56,7 @@ Esta descrição reflete a inspeção do código-fonte e das dependências diret
 
 O app não cria contas e não armazena as senhas geradas em um servidor do responsável. A senha permanece na memória da tela durante o uso e, se copiada, na área de transferência do sistema até que seja substituída ou removida conforme os controles do dispositivo. O responsável pelo app não tem como apagar remotamente o conteúdo da área de transferência.
 
-Como não há conta de usuário nem dados de conta armazenados pelo app, não há um processo de exclusão de conta a oferecer nesta versão. Dados técnicos tratados por GitHub ou LinkedIn são administrados pelos respectivos provedores, sujeitos às políticas e ferramentas deles.
+Como não há conta de usuário nem dados de conta armazenados pelo app, não há um processo de exclusão de conta a oferecer nesta versão. As fotos tiradas na aba Câmera ficam apenas no dispositivo e podem ser apagadas pela galeria interna, pela limpeza dos dados do app ou pela desinstalação. Dados técnicos tratados por GitHub ou LinkedIn são administrados pelos respectivos provedores, sujeitos às políticas e ferramentas deles.
 
 ## Segurança
 

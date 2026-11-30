@@ -21,7 +21,11 @@ const sections = [
 	},
 	{
 		title: "Lanterna (Bat Sinal)",
-		text: "O Bat Sinal usa a função de lanterna da câmera traseira. O app não implementa captura, gravação, armazenamento ou envio de fotos, vídeos ou áudio. O Android ou a biblioteca de câmera pode exigir permissão de câmera para controlar o flash. Se a permissão for negada, a lanterna poderá não funcionar.",
+		text: "O Bat Sinal usa a função de lanterna da câmera traseira. Essa função não captura, grava, armazena ou envia fotos, vídeos ou áudio. O Android ou a biblioteca de câmera pode exigir permissão de câmera para controlar o flash. Se a permissão for negada, a lanterna poderá não funcionar.",
+	},
+	{
+		title: "Câmera e fotos",
+		text: "A aba Câmera tira fotos quando você toca no botão de captura. As fotos são salvas apenas em uma pasta privada do app no dispositivo, por isso o app não pede acesso aos seus arquivos ou à galeria do sistema. Elas aparecem só na galeria interna do app e não são enviadas a servidores nem compartilhadas. O app não grava vídeo nem áudio. Você pode apagar as fotos pela galeria interna; desinstalar o app ou limpar os dados dele também as remove.",
 	},
 	{
 		title: "Imagem de perfil",
@@ -41,7 +45,7 @@ const sections = [
 	},
 	{
 		title: "Crianças e alterações",
-		text: "O app é um protótipo de estudos e portfólio, não projetado especificamente para crianças. A classificação e o público-alvo são declarados separadamente na Play Console. Esta política será revisada se o app ou as práticas de tratamento mudarem. Última atualização: 22 de novembro de 2026.",
+		text: "O app é um protótipo de estudos e portfólio, não projetado especificamente para crianças. A classificação e o público-alvo são declarados separadamente na Play Console. Esta política será revisada se o app ou as práticas de tratamento mudarem. Última atualização: 29 de novembro de 2026.",
 	},
 	{
 		title: "Seus direitos",
