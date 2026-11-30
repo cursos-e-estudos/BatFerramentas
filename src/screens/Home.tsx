@@ -1,4 +1,6 @@
 import { FontAwesome } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
 import {
 	Image,
@@ -10,6 +12,7 @@ import {
 	View,
 } from "react-native";
 import { Colors } from "../components";
+import type { RootStackParamList } from "./MainNavigator";
 
 const links = [
 	{
@@ -34,6 +37,8 @@ const links = [
 
 export default function Home() {
 	const [avatarFailed, setAvatarFailed] = useState(false);
+	const navigation =
+		useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
 	return (
 		<ScrollView
@@ -42,37 +47,60 @@ export default function Home() {
 			showsVerticalScrollIndicator={false}
 		>
 			<View style={styles.intro}>
-				<View style={styles.avatarFrame}>
-					{!avatarFailed ? (
-						<Image
-							accessibilityLabel="Foto de perfil de Biel Souza"
-							source={{ uri: "https://github.com/souvitorgabriel.png?size=256" }}
-							style={styles.avatar}
-							onError={() => setAvatarFailed(true)}
-						/>
-					) : (
-						<View style={styles.avatarFallback}>
-							<Text style={styles.avatarInitials}>BS</Text>
-						</View>
-					)}
+				<View style={styles.introMain}>
+					<View style={styles.avatarFrame}>
+						{!avatarFailed ? (
+							<Image
+								accessibilityLabel="Foto de perfil de Biel Souza"
+								source={{
+									uri: "https://github.com/souvitorgabriel.png?size=256",
+								}}
+								style={styles.avatar}
+								onError={() => setAvatarFailed(true)}
+							/>
+						) : (
+							<View style={styles.avatarFallback}>
+								<Text style={styles.avatarInitials}>BS</Text>
+							</View>
+						)}
+					</View>
+					<View style={styles.introCopy}>
+						<Text style={styles.eyebrow}>DESENVOLVEDOR MOBILE</Text>
+						<Text style={styles.name}>Biel Souza</Text>
+						<Text style={styles.bio}>O Batman desse projeto de estudo.</Text>
+					</View>
 				</View>
-				<Text style={styles.eyebrow}>DESENVOLVEDOR MOBILE</Text>
-				<Text style={styles.name}>Biel Souza</Text>
-				<Text style={styles.bio}>
-					O Batman desse projeto de estudo.
-				</Text>
 				<View style={styles.availability}>
 					<View style={styles.availabilityDot} />
-					<Text style={styles.availabilityText}>Aberto a conexões e projetos</Text>
+					<Text style={styles.availabilityText}>
+						Aberto a conexões e projetos
+					</Text>
 				</View>
+				<TouchableOpacity
+					accessibilityRole="button"
+					accessibilityLabel="Ver habilidades"
+					activeOpacity={0.75}
+					onPress={() => navigation.navigate("My Skills")}
+					style={styles.skillsButton}
+				>
+					<FontAwesome name="code" size={17} color={Colors.setima} />
+					<Text style={styles.skillsButtonText}>Ver habilidades</Text>
+					<FontAwesome name="arrow-right" size={14} color={Colors.sexta} />
+				</TouchableOpacity>
 			</View>
 
 			<View style={styles.linksSection}>
 				<Text style={styles.sectionEyebrow}>ENCONTRE-ME</Text>
 				<Text style={styles.sectionTitle}>Vamos nos conectar.</Text>
-				{links.map((link) => (
-					<LinkRow key={link.label} {...link} />
-				))}
+				<View style={styles.linkList}>
+					{links.map((link) => (
+						<LinkRow
+							key={link.label}
+							{...link}
+							onPress={() => Linking.openURL(link.url)}
+						/>
+					))}
+				</View>
 			</View>
 		</ScrollView>
 	);
@@ -81,15 +109,20 @@ export default function Home() {
 function LinkRow({
 	label,
 	detail,
-	url,
 	icon,
-}: (typeof links)[number]) {
+	onPress,
+}: {
+	label: string;
+	detail: string;
+	icon: (typeof links)[number]["icon"];
+	onPress: () => void;
+}) {
 	return (
 		<TouchableOpacity
 			accessibilityLabel={`${label}: ${detail}`}
 			accessibilityRole="link"
 			activeOpacity={0.75}
-		onPress={() => Linking.openURL(url)}
+			onPress={onPress}
 			style={styles.linkRow}
 		>
 			<View style={styles.linkIcon}>
@@ -99,7 +132,7 @@ function LinkRow({
 				<Text style={styles.linkTitle}>{label}</Text>
 				<Text style={styles.linkDetail}>{detail}</Text>
 			</View>
-			<FontAwesome name="arrow-up" size={14} color={Colors.sexta} />
+			<FontAwesome name="external-link" size={14} color={Colors.sexta} />
 		</TouchableOpacity>
 	);
 }
@@ -111,20 +144,30 @@ const styles = StyleSheet.create({
 	},
 	content: {
 		flexGrow: 1,
-		paddingHorizontal: 24,
-		paddingTop: 42,
-		paddingBottom: 36,
+		paddingHorizontal: 20,
+		paddingTop: 16,
+		paddingBottom: 20,
 	},
 	intro: {
+		width: "100%",
+		maxWidth: 520,
+		alignSelf: "center",
+		padding: 14,
+		borderWidth: 1,
+		borderColor: Colors.quarta,
+		borderRadius: 12,
+		backgroundColor: Colors.primeira,
+	},
+	introMain: {
+		flexDirection: "row",
 		alignItems: "center",
-		paddingBottom: 36,
 	},
 	avatarFrame: {
-		width: 132,
-		height: 132,
-		padding: 5,
-		marginBottom: 26,
-		borderRadius: 66,
+		width: 90,
+		height: 90,
+		padding: 4,
+		marginRight: 16,
+		borderRadius: 45,
 		borderWidth: 1,
 		borderColor: Colors.sexta,
 		backgroundColor: Colors.terceira,
@@ -132,49 +175,50 @@ const styles = StyleSheet.create({
 	avatar: {
 		width: "100%",
 		height: "100%",
-		borderRadius: 60,
+		borderRadius: 41,
 	},
 	avatarFallback: {
 		flex: 1,
 		alignItems: "center",
 		justifyContent: "center",
-		borderRadius: 60,
+		borderRadius: 41,
 		backgroundColor: Colors.quarta,
 	},
 	avatarInitials: {
 		color: Colors.oitava,
-		fontSize: 34,
+		fontSize: 28,
 		fontWeight: "700",
+	},
+	introCopy: {
+		flex: 1,
 	},
 	eyebrow: {
 		color: Colors.sexta,
-		fontSize: 12,
+		fontSize: 11,
 		fontWeight: "700",
 	},
 	name: {
-		marginTop: 10,
+		marginTop: 4,
 		color: Colors.oitava,
-		fontSize: 38,
+		fontSize: 27,
 		fontWeight: "700",
 	},
 	bio: {
-		maxWidth: 300,
-		marginTop: 12,
+		marginTop: 5,
 		color: Colors.oitava,
-		fontSize: 16,
-		lineHeight: 24,
-		textAlign: "center",
+		fontSize: 14,
+		lineHeight: 20,
 		opacity: 0.78,
 	},
 	availability: {
 		flexDirection: "row",
 		alignItems: "center",
-		gap: 8,
-		marginTop: 20,
-		paddingHorizontal: 13,
-		paddingVertical: 9,
-		borderRadius: 20,
-		backgroundColor: Colors.primeira,
+		justifyContent: "center",
+		gap: 6,
+		marginTop: 8,
+		paddingTop: 8,
+		borderTopWidth: 1,
+		borderTopColor: Colors.quarta,
 	},
 	availabilityDot: {
 		width: 8,
@@ -183,31 +227,52 @@ const styles = StyleSheet.create({
 		backgroundColor: Colors.setima,
 	},
 	availabilityText: {
+		flexShrink: 1,
 		color: Colors.oitava,
-		fontSize: 12,
+		fontSize: 13,
+		lineHeight: 18,
+	},
+	skillsButton: {
+		minHeight: 44,
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 10,
+		marginTop: 12,
+		paddingHorizontal: 12,
+		borderRadius: 8,
+		backgroundColor: Colors.terceira,
+	},
+	skillsButtonText: {
+		flex: 1,
+		color: Colors.setima,
+		fontSize: 15,
+		fontWeight: "700",
 	},
 	linksSection: {
 		width: "100%",
 		maxWidth: 520,
 		alignSelf: "center",
+		marginTop: 16,
 	},
 	sectionEyebrow: {
 		color: Colors.quinta,
-		fontSize: 11,
+		fontSize: 12,
 		fontWeight: "700",
 	},
 	sectionTitle: {
-		marginTop: 7,
-		marginBottom: 16,
+		marginTop: 6,
+		marginBottom: 14,
 		color: Colors.oitava,
 		fontSize: 23,
 		fontWeight: "700",
+	},
+	linkList: {
+		gap: 10,
 	},
 	linkRow: {
 		minHeight: 72,
 		flexDirection: "row",
 		alignItems: "center",
-		marginBottom: 10,
 		paddingHorizontal: 15,
 		paddingVertical: 12,
 		borderWidth: 1,

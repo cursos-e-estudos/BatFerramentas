@@ -3,7 +3,6 @@ import { Box } from "../components/OldBox";
 export default function Screen2() {
 	return (
 		<View style={styles.container}>
-			<Text style={styles.text}>Cores</Text>
 			<View style={styles.boxContainer}>
 				<Box.Um />
 				<Box.Dois />
@@ -28,7 +27,7 @@ export default function Screen2() {
 	);
 }
 
-//TODO: criar um styleSheet e mover os estilos inline para ele, para melhorar a organização do código e facilitar a manutenção.
+
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
@@ -44,7 +43,7 @@ const styles = StyleSheet.create({
 		flex: 1,
 		flexDirection: "row",
 		justifyContent: "space-around",
-		alignItems: "center",
+		alignItems: "stretch",
 		backgroundColor: "black",
 		padding: 10,
 		flexWrap: "wrap",

@@ -1,29 +1,34 @@
 import { NavigationContainer } from "@react-navigation/native";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
 	KeyboardAvoidingView,
 	Platform,
 	ScrollView,
 	StyleSheet,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import MainNavigator from "./src/screens/MainNavigator";
 
 export default function App() {
 	return (
 		<GestureHandlerRootView style={styles.container}>
-			<SafeAreaView style={styles.container}>
-				<KeyboardAvoidingView
-					behavior={Platform.OS === "ios" ? "padding" : "height"}
+			<SafeAreaProvider>
+				<SafeAreaView
+					edges={["left", "right", "bottom"]}
 					style={styles.container}
 				>
-					<ScrollView contentContainerStyle={styles.scroll}>
-						<NavigationContainer>
-							<MainNavigator />
-						</NavigationContainer>
-					</ScrollView>
-				</KeyboardAvoidingView>
-			</SafeAreaView>
+					<KeyboardAvoidingView
+						behavior={Platform.OS === "ios" ? "padding" : "height"}
+						style={styles.container}
+					>
+						<ScrollView contentContainerStyle={styles.scroll}>
+							<NavigationContainer>
+								<MainNavigator />
+							</NavigationContainer>
+						</ScrollView>
+					</KeyboardAvoidingView>
+				</SafeAreaView>
+			</SafeAreaProvider>
 		</GestureHandlerRootView>
 	);
 }

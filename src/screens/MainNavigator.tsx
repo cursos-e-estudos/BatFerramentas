@@ -1,25 +1,51 @@
-//Imports de navegação
+import { createDrawerNavigator } from "@react-navigation/drawer";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { createDrawerNavigator } from '@react-navigation/drawer';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { StyleSheet, Text } from "react-native";
-
-import Screen1 from "./Screen1";
+import { Colors } from "../components";
+import AboutApp from "./AboutApp";
+import Home from "./Home";
+import MySkills from "./MySkills";
+import PrivacyPolicy from "./PrivacyPolicy";
 import Screen2 from "./Screen2";
 import Screen3 from "./Screen3";
 import Screen4 from "./Screen4";
 import Screen5 from "./Screen5";
-import Home from "./Home";
-import MySkills from "./MySkills";
-import PrivacyPolicy from "./PrivacyPolicy";
 
-// Cria o navegador sem passar nenhuma tipagem complexa de rotas
+export type RootStackParamList = {
+	Principal: undefined;
+	"My Skills": undefined;
+	"Paleta de Cores": undefined;
+	"Política de Privacidade": undefined;
+};
+
 const TopTab = createMaterialTopTabNavigator();
 const Drawer = createDrawerNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
-import { Colors } from "../components";
-
-//TODO: onde fica o theme de navigation
 export default function MainNavigator() {
+	return (
+		<Stack.Navigator
+			screenOptions={{
+				headerStyle: { backgroundColor: Colors.terceira },
+				headerTintColor: Colors.oitava,
+				headerTitleStyle: { fontWeight: "700" },
+				contentStyle: { backgroundColor: Colors.segunda },
+			}}
+		>
+			<Stack.Screen
+				name="Principal"
+				component={DrawerComponent}
+				options={{ headerShown: false, title: "Voltar" }}
+			/>
+			<Stack.Screen name="My Skills" component={MySkills} />
+			<Stack.Screen name="Paleta de Cores" component={Screen2} />
+			<Stack.Screen name="Política de Privacidade" component={PrivacyPolicy} />
+		</Stack.Navigator>
+	);
+}
+
+function DrawerComponent() {
 	return (
 		<Drawer.Navigator
 			initialRouteName="Ferramentas"
@@ -50,14 +76,12 @@ export default function MainNavigator() {
 		>
 			<Drawer.Screen name="Ferramentas" component={TopTabComponent} />
 			<Drawer.Screen name="Sobre o dev" component={Home} />
-			<Drawer.Screen name="My Skills" component={MySkills} />
-			<Drawer.Screen name="Política de Privacidade" component={PrivacyPolicy} />
+			<Drawer.Screen name="Sobre o app" component={AboutApp} />
 		</Drawer.Navigator>
 	);
 }
 
-function TopTabComponent()
-{
+function TopTabComponent() {
 	return (
 		<TopTab.Navigator
 			screenOptions={{
@@ -90,8 +114,6 @@ function TopTabComponent()
 			<TopTab.Screen name="Bat Sinal 🔦" component={Screen4} />
 			<TopTab.Screen name="Gerador de senhas" component={Screen3} />
 			<TopTab.Screen name="Câmera 📷" component={Screen5} />
-			<TopTab.Screen name="Paleta de Cores" component={Screen2} />
-			
 		</TopTab.Navigator>
 	);
 }
